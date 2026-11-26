@@ -1,0 +1,285 @@
+/* Todos los selectores se limitan al widget de OSHI. */
+.oshi-chat {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 1000;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.oshi-chat, .oshi-chat * { box-sizing: border-box; }
+.oshi-chat [hidden] { display: none !important; }
+.oshi-chat button, .oshi-chat textarea, .oshi-chat input { font: inherit; }
+.oshi-chat button { cursor: pointer; }
+.oshi-chat button:disabled { cursor: wait; opacity: .6; }
+.oshi-chat button:focus-visible, .oshi-chat textarea:focus-visible, .oshi-chat input:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+.oshi-chat svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oshi-chat__launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #2563eb;
+  box-shadow: 0 8px 24px #1d4ed840;
+  transition: background-color .2s, transform .2s;
+}
+.oshi-chat__launcher:hover { background: #1d4ed8; transform: translateY(-2px); }
+.oshi-chat__avatar { display: block; flex-shrink: 0; object-fit: contain; }
+.oshi-chat__avatar--launcher { width: 56px; height: 56px; }
+.oshi-chat__avatar--header { width: 48px; height: 48px; padding: 3px; border-radius: 50%; background: #eff6ff; }
+.oshi-chat__launcher svg { width: 30px; height: 30px; }
+
+.oshi-chat__nudge {
+  position: absolute;
+  right: 78px;
+  bottom: 9px;
+  width: max-content;
+  max-width: calc(100vw - 132px);
+  padding: 12px 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  color: #1e40af;
+  background: #fff;
+  box-shadow: 0 4px 18px #0f172a1f;
+  font-weight: 600;
+  text-align: left;
+}
+
+.oshi-chat__panel {
+  position: absolute;
+  right: 0;
+  bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 48px));
+  height: min(600px, calc(100vh - 128px));
+  max-height: calc(100dvh - 128px);
+  overflow: hidden;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 50px #0f172a33;
+}
+
+.oshi-chat__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+}
+.oshi-chat__header h2 { margin: 0 0 3px; color: inherit; font-size: 22px; font-weight: 700; line-height: 1.25; }
+.oshi-chat__access { flex-shrink: 0; padding: 12px 16px; border-bottom: 1px solid #dbeafe; background: #f8fafc; }
+.oshi-chat__access label { display: block; margin-bottom: 6px; font-weight: 600; }
+.oshi-chat__access-row { display: flex; gap: 8px; }
+.oshi-chat__access input { flex: 1; min-width: 0; width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; }
+.oshi-chat__access button { border: 0; border-radius: 8px; padding: 8px 12px; color: #fff; background: #2563eb; }
+.oshi-chat__access p { margin: 6px 0 0; color: #475569; font-size: 12px; }
+.oshi-chat__header p { margin: 0; color: #eff6ff; font-size: 14px; }
+.oshi-chat__close {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: #ffffff1f;
+}
+.oshi-chat__close:hover { background: #ffffff33; }
+
+.oshi-chat__messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #f1f5f9;
+}
+.oshi-chat__message {
+  flex-shrink: 0;
+  max-width: 92%;
+  padding: 12px 14px;
+  margin: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.oshi-chat__message--assistant { max-width: 100%; align-self: flex-start; border-bottom-left-radius: 4px; background: #fff; }
+.oshi-chat__answer { white-space: normal; line-height: 1.65; }
+.oshi-chat__answer p { margin: 0 0 12px; white-space: pre-line; }
+.oshi-chat__answer > :last-child { margin-bottom: 0; }
+.oshi-chat__answer ol, .oshi-chat__answer ul { margin: 10px 0 14px; padding-left: 23px; }
+.oshi-chat__answer ol { list-style-type: decimal; }
+.oshi-chat__answer ul { list-style-type: disc; }
+.oshi-chat__answer li { margin: 0 0 10px; padding-left: 3px; }
+.oshi-chat__answer li:last-child { margin-bottom: 0; }
+.oshi-chat__answer li::marker { color: #1d4ed8; font-weight: 700; }
+.oshi-chat__answer strong { color: #0f172a; font-weight: 650; }
+.oshi-chat__answer a { color: #1d4ed8; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.oshi-chat__message--user { align-self: flex-end; border-color: #2563eb; border-bottom-right-radius: 4px; color: #fff; background: #2563eb; }
+.oshi-chat__message--pending { color: #475569; font-style: italic; }
+.oshi-chat__elapsed, .oshi-chat__timing { display: block; margin-top: 8px; color: #64748b; font-size: 12px; font-style: normal; white-space: normal; }
+.oshi-chat__message--error { border-color: #fecaca; color: #991b1b; background: #fff7f7; }
+
+.oshi-chat__welcome {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 18px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #fff;
+}
+.oshi-chat__welcome h3 { margin: 0 0 8px; color: #0f172a; font-size: 19px; font-weight: 700; line-height: 1.35; }
+.oshi-chat__welcome > p { margin: 0 0 16px; color: #64748b; font-size: 13px; }
+.oshi-chat__topics { display: grid; gap: 10px; }
+.oshi-chat__topic {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 11px;
+  border: 1px solid #dbeafe;
+  border-radius: 11px;
+  color: #1e293b;
+  background: #f8fafc;
+  text-align: left;
+  transition: border-color .15s, background-color .15s;
+}
+.oshi-chat__topic:hover:not(:disabled), .oshi-chat__topic[aria-pressed="true"] { border-color: #2563eb; background: #eff6ff; }
+.oshi-chat__topic > span:nth-child(2) { flex: 1; min-width: 0; }
+.oshi-chat__topic strong { display: block; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.oshi-chat__topic small { display: block; margin-top: 4px; color: #64748b; font-size: 11px; line-height: 1.45; }
+.oshi-chat__topic-icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; color: #2563eb; background: #dbeafe; }
+.oshi-chat__topic-icon svg { width: 21px; height: 21px; }
+.oshi-chat__topic-arrow { flex-shrink: 0; color: #2563eb; font-size: 23px; line-height: 1; }
+.oshi-chat__examples { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+.oshi-chat__examples-title { margin: 0 0 10px; color: #334155; font-size: 12px; font-weight: 600; }
+.oshi-chat__questions { display: grid; gap: 7px; }
+.oshi-chat .oshi-chat__question { width: 100%; padding: 10px 12px; border: 1px solid #bfdbfe; border-radius: 9px; color: #1e40af; background: #fff; text-align: left; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.oshi-chat__question:hover:not(:disabled) { background: #eff6ff; border-color: #2563eb; }
+.oshi-chat__examples-note { margin: 10px 0 0; color: #64748b; font-size: 11px; line-height: 1.5; }
+.oshi-chat .oshi-chat__menu-choice { width: 100%; padding: 11px 12px; border: 1px solid #bfdbfe; border-radius: 9px; color: #1e40af; background: #f8fafc; text-align: left; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.oshi-chat__menu-choice:hover:not(:disabled) { border-color: #2563eb; background: #eff6ff; }
+.oshi-chat__menu-path { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 12px; color: #475569; font-size: 11px; }
+.oshi-chat .oshi-chat__menu-crumb, .oshi-chat .oshi-chat__menu-back { padding: 5px 7px; border: 1px solid #dbeafe; border-radius: 6px; color: #1e40af; background: #fff; font-size: 11px; line-height: 1.5; text-align: left; }
+.oshi-chat__menu-crumb:hover:not(:disabled), .oshi-chat__menu-back:hover:not(:disabled) { background: #eff6ff; }
+.oshi-chat__menu-back { margin-bottom: 10px; }
+
+.oshi-chat__sources { display: grid; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #dbeafe; white-space: normal; }
+.oshi-chat__sources-label { margin: 0 0 2px; color: #64748b; font-size: 11px; font-weight: 600; }
+.oshi-chat__source-code { display: block; margin-bottom: 4px; color: #1d4ed8; font-size: 10px; font-weight: 700; letter-spacing: .03em; }
+.oshi-chat__source { display: block; padding: 10px 12px; border: 1px solid #bfdbfe; border-radius: 10px; color: #1e40af; background: #eff6ff; text-decoration: none; overflow-wrap: anywhere; }
+.oshi-chat__source:hover { background: #dbeafe; }
+.oshi-chat__source:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+.oshi-chat__source-title { display: block; font-size: 12px; line-height: 1.4; color: #334155; }
+.oshi-chat__source-action { display: block; margin-top: 5px; font-weight: 700; }
+.oshi-chat__source-note { margin: 12px 0 0; color: #64748b; font-size: 12px; white-space: normal; }
+
+.oshi-chat__browse { flex-shrink: 0; padding: 7px 14px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+.oshi-chat .oshi-chat__browse-button { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; padding: 7px 10px; border: 1px solid #bfdbfe; border-radius: 8px; color: #1e40af; background: #fff; font-size: 12px; font-weight: 600; line-height: 1.4; }
+.oshi-chat__browse-button:hover:not(:disabled) { border-color: #2563eb; background: #eff6ff; }
+
+.oshi-chat__composer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid #e2e8f0;
+  background: #fff;
+}
+.oshi-chat__composer textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-height: 112px;
+  padding: 10px 12px;
+  margin: 0;
+  resize: none;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #0f172a;
+  background: #fff;
+}
+.oshi-chat__composer textarea:disabled { color: #64748b; background: #f8fafc; }
+.oshi-chat__composer textarea::placeholder { color: #64748b; }
+.oshi-chat__send {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: #2563eb;
+}
+.oshi-chat__send:hover:not(:disabled) { background: #1d4ed8; }
+.oshi-chat__sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.oshi-chat__avatar--launcher { transform-origin: 50% 85%; animation: oshi-mascot-greet 1.2s ease-out .8s both; }
+.oshi-chat__launcher:hover .oshi-chat__avatar--launcher,
+.oshi-chat__launcher:focus-visible .oshi-chat__avatar--launcher { animation: oshi-mascot-float 2.6s ease-in-out infinite; }
+@keyframes oshi-mascot-greet {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-3px) rotate(-8deg); }
+  50% { transform: translateY(-3px) rotate(6deg); }
+  75% { transform: translateY(-1px) rotate(-3deg); }
+}
+@keyframes oshi-mascot-float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(3deg); }
+}
+
+@media (max-width: 480px) {
+  .oshi-chat { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+  .oshi-chat__launcher { width: 56px; height: 56px; }
+  .oshi-chat__avatar--launcher { width: 48px; height: 48px; }
+  .oshi-chat__panel { bottom: 70px; height: min(600px, calc(100vh - 106px)); max-height: calc(100dvh - 106px); }
+  .oshi-chat__nudge { right: 68px; bottom: 2px; max-width: calc(100vw - 104px); }
+  .oshi-chat__header { padding: 16px; }
+  .oshi-chat__welcome { padding: 14px; }
+  .oshi-chat__welcome h3 { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oshi-chat__avatar { animation: none !important; transform: none !important; }
+  .oshi-chat__launcher { transition: none; }
+  .oshi-chat__topic { transition: none; }
+}
